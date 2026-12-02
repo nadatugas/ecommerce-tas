@@ -6,5 +6,37 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pesanan extends Model
 {
-    //
+    protected $table = 'pesanan';
+    protected $primaryKey = 'id_pesanan';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'id_pengguna', 'kode_pesanan', 'tanggal_pesanan', 'total_harga',
+        'alamat_pengiriman', 'status_pesanan', 'catatan',
+    ];
+
+    public function pengguna()
+    {
+        return $this->belongsTo(Pengguna::class, 'id_pengguna', 'id_pengguna');
+    }
+
+    public function detailPesanan()
+    {
+        return $this->hasMany(DetailPesanan::class, 'id_pesanan', 'id_pesanan');
+    }
+
+    public function pembayaran()
+    {
+        return $this->hasOne(Pembayaran::class, 'id_pesanan', 'id_pesanan');
+    }
+
+    public function riwayatStatus()
+    {
+        return $this->hasMany(RiwayatStatus::class, 'id_pesanan', 'id_pesanan');
+    }
+
+    public function notifikasi()
+    {
+        return $this->hasMany(Notifikasi::class, 'id_pesanan', 'id_pesanan');
+    }
 }

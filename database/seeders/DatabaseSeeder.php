@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = Pengguna::updateOrCreate(
+        Pengguna::updateOrCreate(
             ['email' => 'admin@ecommerce.test'],
             [
                 'nama_lengkap' => 'Admin Toko Tas',
@@ -59,7 +59,7 @@ class DatabaseSeeder extends Seeder
                 'deskripsi' => 'Tas tote kulit sintetis premium dengan kompartemen luas.',
                 'harga' => 285000,
                 'stok' => 15,
-                'gambar' => null,
+                'gambar' => 'tote-1.jpg',
                 'status_aktif' => 1,
                 'created_at' => now(),
             ],
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
                 'deskripsi' => 'Tas selempang ringan dengan tali yang dapat disesuaikan.',
                 'harga' => 195000,
                 'stok' => 4,
-                'gambar' => null,
+                'gambar' => 'sling-1.jpg',
                 'status_aktif' => 1,
                 'created_at' => now(),
             ],
@@ -81,7 +81,7 @@ class DatabaseSeeder extends Seeder
                 'deskripsi' => 'Clutch elegan dengan penutup magnetik.',
                 'harga' => 165000,
                 'stok' => 10,
-                'gambar' => null,
+                'gambar' => 'clutch-1.jpg',
                 'status_aktif' => 1,
                 'created_at' => now(),
             ],
@@ -92,7 +92,7 @@ class DatabaseSeeder extends Seeder
                 'deskripsi' => 'Ransel harian dengan slot laptop dan resleting kuat.',
                 'harga' => 340000,
                 'stok' => 8,
-                'gambar' => null,
+                'gambar' => 'ransel-1.jpg',
                 'status_aktif' => 1,
                 'created_at' => now(),
             ],

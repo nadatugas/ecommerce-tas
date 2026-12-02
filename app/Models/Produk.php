@@ -6,5 +6,27 @@ use Illuminate\Database\Eloquent\Model;
 
 class Produk extends Model
 {
-    //
+    protected $table = 'produk';
+    protected $primaryKey = 'id_produk';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'id_kategori', 'nama_produk', 'merek', 'deskripsi',
+        'harga', 'stok', 'gambar', 'status_aktif', 'created_at',
+    ];
+
+    public function kategori()
+    {
+        return $this->belongsTo(Kategori::class, 'id_kategori', 'id_kategori');
+    }
+
+    public function keranjang()
+    {
+        return $this->hasMany(Keranjang::class, 'id_produk', 'id_produk');
+    }
+
+    public function detailPesanan()
+    {
+        return $this->hasMany(DetailPesanan::class, 'id_produk', 'id_produk');
+    }
 }
