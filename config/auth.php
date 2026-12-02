@@ -1,49 +1,37 @@
 <?php
 
-namespace App\Models;
+use App\Models\Pengguna;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+return [
 
-class Pengguna extends Authenticatable
-{
-    use Notifiable;
+    'defaults' => [
+        'guard' => env('AUTH_GUARD', 'web'),
+        'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
+    ],
 
-    protected $table = 'pengguna';
-    protected $primaryKey = 'id_pengguna';
-    public $timestamps = false;
+    'guards' => [
+        'web' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
+    ],
 
-    protected $fillable = [
-        'nama_lengkap',
-        'email',
-        'password_hash',
-        'no_hp',
-        'alamat',
-        'role',
-        'created_at',
-    ];
+    'providers' => [
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => Pengguna::class,
+        ],
+    ],
 
-    protected $hidden = [
-        'password_hash',
-    ];
+    'passwords' => [
+        'users' => [
+            'provider' => 'users',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+    ],
 
-    public function getAuthPassword()
-    {
-        return $this->password_hash;
-    }
+    'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
-    public function pesanan()
-    {
-        return $this->hasMany(Pesanan::class, 'id_pengguna', 'id_pengguna');
-    }
-
-    public function keranjang()
-    {
-        return $this->hasMany(Keranjang::class, 'id_pengguna', 'id_pengguna');
-    }
-
-    public function notifikasi()
-    {
-        return $this->hasMany(Notifikasi::class, 'id_pengguna', 'id_pengguna');
-    }
-}
+];
