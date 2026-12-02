@@ -1,39 +1,40 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\ProdukController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Pelanggan\KeranjangController;
+use App\Http\Controllers\Pelanggan\PesananPelangganController;
+use App\Http\Controllers\Pelanggan\ProfilController;
+use App\Http\Controllers\Pelanggan\TokoController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::get('/', function () {
-    return view('pelanggan.beranda');
-})->name('home');
+Route::get('/', [TokoController::class, 'beranda'])->name('home');
+Route::get('/katalog', [TokoController::class, 'katalog'])->name('katalog.index');
+Route::get('/produk/{id}', [TokoController::class, 'detail'])->name('katalog.detail');
 
-Route::get('/katalog', function () {
-    return 'Halaman Katalog';
-})->name('katalog.index');
-
-Route::get('/keranjang', function () {
-    return 'Halaman Keranjang';
-})->name('keranjang.index');
+Route::middleware('auth')->group(function () {
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    Route::post('/keranjang/{idProduk}', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+    Route::patch('/keranjang/{idKeranjang}', [KeranjangController::class, 'updateJumlah'])->name('keranjang.update');
+    Route::delete('/keranjang/{idKeranjang}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
+    Route::post('/checkout', [KeranjangController::class, 'checkout'])->name('checkout.store');
+});
 
 Route::middleware(['auth', 'role:pelanggan'])->group(function () {
-    Route::get('/pesanan-saya', function () {
-        return 'Riwayat Pesanan';
-    })->name('pesanan.index');
-
-    Route::get('/profil', function () {
-        return 'Profil Pelanggan';
-    })->name('profil.index');
+    Route::get('/pesanan-saya', [PesananPelangganController::class, 'index'])->name('pesanan.index');
+    Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
+    Route::put('/profil', [ProfilController::class, 'updateProfil'])->name('profil.update');
+    Route::patch('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
