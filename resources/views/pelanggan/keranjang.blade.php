@@ -3,6 +3,11 @@
 @section('title', 'Keranjang & Checkout')
 
 @section('content')
+@php
+    $ongkirTampil = $ongkir ?? ($items->isNotEmpty() ? 15000 : 0);
+    $totalTampil = $total ?? ($subtotal + $ongkirTampil);
+@endphp
+
 <h4 class="fw-bold mb-3">Keranjang dan Checkout / Pemesanan</h4>
 
 <div class="row g-4">
@@ -74,10 +79,14 @@
                 <span>Subtotal</span>
                 <span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
             </div>
+            <div class="d-flex justify-content-between small mb-2">
+                <span>Ongkir</span>
+                <span>Rp {{ number_format($ongkirTampil, 0, ',', '.') }}</span>
+            </div>
             <hr>
             <div class="d-flex justify-content-between fw-bold mb-3">
                 <span>Total</span>
-                <span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                <span>Rp {{ number_format($totalTampil, 0, ',', '.') }}</span>
             </div>
             <button type="submit" form="formCheckout" class="btn btn-gold w-100 py-2" @disabled($items->isEmpty())>BUAT PESANAN</button>
         </div>
