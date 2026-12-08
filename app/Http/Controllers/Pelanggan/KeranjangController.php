@@ -137,7 +137,7 @@ class KeranjangController extends Controller
                     'total_harga' => $totalHarga,
                     'alamat_pengiriman' => $data['alamat_pengiriman'],
                     'status_pesanan' => 'menunggu',
-                    'catatan' => $data['catatan'] ?? '',
+                    'catatan' => filled($data['catatan'] ?? null) ? $data['catatan'] : '-',
                 ]);
 
                 foreach ($items as $item) {
@@ -159,7 +159,7 @@ class KeranjangController extends Controller
                     'metode' => $data['metode_pembayaran'],
                     'jumlah_bayar' => $totalHarga,
                     'status_bayar' => 'belum',
-                    'tanggal_bayar' => null,
+                    'tanggal_bayar' => now(),
                 ]);
 
                 $adminIds = Pengguna::where('role', 'admin')->pluck('id_pengguna');
