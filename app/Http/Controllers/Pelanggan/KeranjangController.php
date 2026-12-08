@@ -137,7 +137,7 @@ class KeranjangController extends Controller
                     'total_harga' => $totalHarga,
                     'alamat_pengiriman' => $data['alamat_pengiriman'],
                     'status_pesanan' => 'menunggu',
-                    'catatan' => $data['catatan'] ?? null,
+                    'catatan' => $data['catatan'] ?? '',
                 ]);
 
                 foreach ($items as $item) {
