@@ -16,6 +16,8 @@ use Illuminate\Support\Str;
 
 class KeranjangController extends Controller
 {
+    public const ONGKIR_FLAT = 15000;
+
     public function index()
     {
         $items = Keranjang::with('produk.kategori')
@@ -24,9 +26,11 @@ class KeranjangController extends Controller
             ->get();
 
         $subtotal = $items->sum(fn ($item) => $item->jumlah * ($item->produk->harga ?? 0));
+        $ongkir = $items->isNotEmpty() ? self::ONGKIR_FLAT : 0;
+        $total = $subtotal + $ongkir;
         $pengguna = Auth::user();
 
-        return view('pelanggan.keranjang', compact('items', 'subtotal', 'pengguna'));
+        return view('pelanggan.keranjang', compact('items', 'subtotal', 'ongkir', 'total', 'pengguna'));
     }
 
     public function tambah(Request $request, $idProduk)
@@ -118,16 +122,18 @@ class KeranjangController extends Controller
 
         try {
             $pesananBaru = DB::transaction(function () use ($items, $data) {
-                $totalHarga = 0;
+                $subtotalHarga = 0;
 
                 foreach ($items as $item) {
                     $produk = Produk::lockForUpdate()->findOrFail($item->id_produk);
                     if ($produk->stok < $item->jumlah) {
                         throw new \RuntimeException("Stok {$produk->nama_produk} tidak mencukupi (tersisa {$produk->stok}).");
                     }
-                    $totalHarga += $item->jumlah * $produk->harga;
+                    $subtotalHarga += $item->jumlah * $produk->harga;
                 }
 
+                $ongkir = self::ONGKIR_FLAT;
+                $totalHarga = $subtotalHarga + $ongkir;
                 $kodePesanan = 'ORD-' . now()->format('ymd') . '-' . strtoupper(Str::random(4));
 
                 $pesanan = Pesanan::create([
