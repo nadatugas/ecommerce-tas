@@ -1,58 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-COMMERCE TAS (LUXE) — Sistem Aplikasi E-Commerce Penjualan Tas Berbasis Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi **Sistem Informasi E-Commerce Penjualan Tas (LUXE)** berbasis web yang dibangun menggunakan framework **Laravel** dan database **MySQL**. Aplikasi ini mengelola alur operasional penjualan tas secara menyeluruh, mulai dari registrasi dan eksplorasi katalog oleh pelanggan, pengelolaan keranjang belanja, *checkout* dengan perhitungan ongkir flat, pembaruan status pesanan oleh admin, pencatatan riwayat status dan notifikasi otomatis, pencetakan nota pesanan dengan barcode, hingga laporan rekapitulasi penjualan.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identitas Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Nama Aplikasi:** E-Commerce Tas (LUXE)
+- **Alamat Deploy:** https://ecommerce-tas.free.nf/ (InfinityFree)
+- **Repository GitHub:** https://github.com/nadatugas/ecommerce-tas
+- **Mata Kuliah:** Pemrograman Web
+- **Dosen Pengampu:** Muchlis, S.Kom., M.Si
+- **Program Studi:** Komputerisasi Akuntansi — Fakultas Ilmu Komputer, Universitas Prabumulih (2026)
+- **Kelompok:** Kelompok 3
+- **Anggota Kelompok & Pembagian Tugas:**
+  - **Adelia Juliani** (`2024220003`) — PPT dan Makalah Bab III & IV
+  - **Nada Rosalina** (`2024220010`) — Perancangan Sistem Keseluruhan, Wireframe, ERD, dan Hosting/Deploy
+  - **Diah Astriani** (`2024220012`) — Use Case, Activity Diagram, Rancangan Tabel, dan Makalah Bab I & II
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Akun Demo
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Gunakan akun berikut untuk pengujian sistem sesuai hak akses masing-masing:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Admin
+- **Email:** `admin@ecommerce.test`
+- **Password:** `password123`
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Pelanggan
+- **Email:** `pelanggan@ecommerce.test`
+- **Password:** `password123`
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Fitur Utama
+
+- **Autentikasi & Pembatasan Role (`Admin` & `Pelanggan`):** Registrasi pelanggan baru, login dengan validasi kredensial dan pengalihan otomatis sesuai *role*, logout, *password hashing*, proteksi CSRF, serta pembatasan hak akses rute menggunakan `RoleMiddleware`.
+- **Halaman Publik & Opening Screen:** Layar pembuka (*opening screen*) pada halaman awal sebelum masuk ke beranda toko, informasi koleksi terbaru, pintasan kategori (*Tote*, *Sling*, *Clutch*, *Ransel*), katalog produk dengan pencarian kata kunci, filter kategori, filter harga maksimal, pengurutan produk, serta halaman detail produk beserta produk terkait.
+- **Keranjang Belanja & Checkout Pelanggan:** Penambahan produk ke keranjang, pembaruan jumlah item dengan validasi ketersediaan stok, penghapusan item, perhitungan otomatis subtotal dan ongkir flat (`Rp 15.000`), pengisian alamat pengiriman serta catatan pesanan, pemilihan metode pembayaran (`Transfer`, `E-wallet`, `COD`), pembuatan kode pesanan unik (`ORD-YYMMDD-XXXX`), serta pengurangan stok otomatis menggunakan *database transaction*.
+- **Riwayat Pesanan, Notifikasi & Profil Pelanggan:** Pemantauan daftar riwayat transaksi beserta status terkini (`menunggu`, `diproses`, `dikirim`, `selesai`, `dibatalkan`), panel notifikasi perubahan status secara otomatis, serta pengelolaan data diri (nama lengkap, email, nomor HP, alamat) dan pembaruan kata sandi.
+- **Dashboard Admin:** Ringkasan metrik pesanan baru (`menunggu`), total pendapatan, jumlah produk dengan stok tipis (`<= 5`), jumlah pelanggan, grafik penjualan harian, serta daftar pesanan terbaru.
+- **Manajemen Data Master & Transaksi (Admin):** Pengelolaan kategori tas (*CRUD*), pengelolaan produk tas beserta unggah foto dan pembaruan stok (*CRUD*), pengelolaan data pelanggan, pemrosesan pesanan beserta pencatatan histori perubahan status pada tabel `riwayat_status`, dan pembatalan pesanan yang mengembalikan stok produk secara otomatis.
+- **Nota Pesanan dengan Barcode & Laporan Penjualan:** Pencetakan nota per pesanan pada panel admin yang dilengkapi barcode kode pesanan dan barcode item, serta rekapitulasi laporan penjualan berdasarkan rentang tanggal dengan fitur ekspor ke **PDF / Cetak** dan **Excel (CSV)**.
+
+---
+
+## Struktur Basis Data (MySQL)
+
+Database `ecommerce_tas` terdiri dari 9 tabel utama aplikasi (beserta tabel bawaan Laravel seperti `migrations`, `cache`, dan `jobs`):
+
+1. `pengguna` — Menyimpan data akun admin dan pelanggan (`id_pengguna`, `nama_lengkap`, `email`, `password_hash`, `no_hp`, `alamat`, `role`, `created_at`).
+2. `kategori` — Menyimpan kategori produk tas (`id_kategori`, `nama_kategori`, `slug`, `deskripsi`).
+3. `produk` — Menyimpan katalog produk tas, merek, harga, stok, foto, dan status aktif (`id_produk`, `id_kategori`, `nama_produk`, `merek`, `deskripsi`, `harga`, `stok`, `gambar`, `status_aktif`, `created_at`).
+4. `keranjang` — Menyimpan daftar item sementara di keranjang belanja pelanggan (`id_keranjang`, `id_pengguna`, `id_produk`, `jumlah`, `created_at`).
+5. `pesanan` — Menyimpan data transaksi checkout pelanggan (`id_pesanan`, `id_pengguna`, `kode_pesanan`, `tanggal_pesanan`, `total_harga`, `alamat_pengiriman`, `status_pesanan`, `catatan`).
+6. `detail_pesanan` — Menyimpan rincian item produk pada setiap pesanan (`id_detail`, `id_pesanan`, `id_produk`, `jumlah`, `harga_satuan`, `subtotal`).
+7. `pembayaran` — Menyimpan informasi metode dan status pembayaran pesanan (`id_pembayaran`, `id_pesanan`, `metode`, `jumlah_bayar`, `status_bayar`, `tanggal_bayar`).
+8. `riwayat_status` — Mencatat rekam jejak perubahan status pesanan oleh admin (`id_riwayat`, `id_pesanan`, `id_admin`, `status_lama`, `status_baru`, `waktu_ubah`).
+9. `notifikasi` — Menyimpan pemberitahuan sistem untuk admin dan pelanggan (`id_notif`, `id_pengguna`, `id_pesanan`, `pesan`, `dibaca`, `created_at`).
+
+---
+
+## Kebutuhan Sistem
+
+- **PHP:** >= 8.2 (diuji pada PHP 8.4)
+- **Framework:** Laravel (diuji pada Laravel 13)
+- **Composer:** Versi terbaru
+- **Database:** MySQL / MariaDB
+- **Web Server / Environment Lokal:** Laragon (Apache/Nginx + MySQL)
+- **Hosting Production:** InfinityFree (PHP & MySQL)
+- **Browser:** Google Chrome, Microsoft Edge, atau Firefox versi terbaru
+
+---
+
+## Cara Instalasi
+
+### 1. Instalasi di Lokal (Laragon)
+
+1. Pastikan layanan **Apache** dan **MySQL** pada **Laragon** sudah dijalankan.
+2. Buat database baru di MySQL / phpMyAdmin dengan nama `ecommerce_tas`.
+
+### 2. Clone / Siapkan Proyek di Folder Laragon
+
+Buka terminal di direktori `www` Laragon, lalu jalankan:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+git clone [https://github.com/nadatugas/ecommerce-tas.git](https://github.com/nadatugas/ecommerce-tas.git)
+cd ecommerce-tas
+composer install
